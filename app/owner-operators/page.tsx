@@ -5,12 +5,16 @@ import Faq from '@/components/Faq';
 import Calculator from '@/components/owner/Calculator';
 import OwnerNav from '@/components/owner/OwnerNav';
 import { Btn, Kicker } from '@/components/ui';
+import JsonLd from '@/components/JsonLd';
 import { COMPANY } from '@/lib/content';
+import { breadcrumbJsonLd, faqJsonLd, jobPostingJsonLd, pageMeta } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Owner-Operators — Drive With BipolarBear',
-  description: 'Earn up to $14,000+/week as an owner-operator with BipolarBear. Non-forced dispatch, pre-booked loads, a dedicated dispatcher and 24/7 support.',
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Owner-Operator Jobs – Non-Forced Dispatch',
+  description:
+    'Owner-operator jobs with Bipolar Bear: earn up to $14,000+/week gross, flat 12% fee, non-forced dispatch, pre-booked loads, a dedicated dispatcher and 24/7 support.',
+  path: '/owner-operators',
+});
 
 const BENEFITS = [
   { icon: Route, title: 'Non-Forced Dispatch', text: 'You choose the loads and lanes you run. We bring options — you make the call.' },
@@ -35,6 +39,9 @@ export default function OwnerOperatorsPage() {
   return (
     <>
       <SceneConfig />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Owner-Operators', path: '/owner-operators' }])} />
+      <JsonLd data={jobPostingJsonLd(BENEFITS)} />
+      <JsonLd data={faqJsonLd(OO_FAQ)} />
       <OwnerNav />
 
       <section className="hero oo-hero" data-chapter aria-labelledby="oo-h1">

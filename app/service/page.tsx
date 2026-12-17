@@ -3,17 +3,23 @@ import Image from 'next/image';
 import { Phone } from 'lucide-react';
 import SceneConfig from '@/components/SceneConfig';
 import { Btn, Kicker } from '@/components/ui';
+import JsonLd from '@/components/JsonLd';
 import { COMPANY, PARTNER_CTA, SERVICES } from '@/lib/content';
+import { breadcrumbJsonLd, pageMeta, servicesJsonLd } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Dispatch, HR & Driver Support, Accounting, Billing & factoring, Fuel and Insurance services for owner-operators.',
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Truck Dispatch & Owner-Operator Services',
+  description:
+    'Full-service truck dispatch, HR & driver support, accounting, billing & factoring, fuel cards and wholesale insurance rates for owner-operators — nationwide, 24/7.',
+  path: '/service',
+});
 
 export default function ServicesPage() {
   return (
     <>
       <SceneConfig />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Services', path: '/service' }])} />
+      <JsonLd data={servicesJsonLd()} />
       <section className="page-hero" aria-labelledby="svc-h1">
         <div className="container">
           <Kicker>What we do</Kicker>

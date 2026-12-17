@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: '/',
+    lang: 'en-US',
     name: 'Bipolar Bear Enterprises LLC',
     short_name: 'Bipolar Bear',
     description: 'Nationwide freight solutions — dispatch, HR & driver support, billing & factoring, fuel and insurance.',

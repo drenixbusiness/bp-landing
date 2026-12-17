@@ -5,18 +5,38 @@ import Footer from '@/components/Footer';
 import SceneHost from '@/components/SceneHost';
 import Effects from '@/components/Effects';
 import IceScrollbar from '@/components/IceScrollbar';
+import JsonLd from '@/components/JsonLd';
+import { COMPANY } from '@/lib/content';
+import { BRAND, HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_NAME, SITE_URL, siteJsonLd } from '@/lib/site';
 import './globals.css';
 
 const display = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 const body = Archivo({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
+// Search engine ownership tags (optional: set them in Vercel → Settings → Environment Variables).
+const verification: Metadata['verification'] = {
+  google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+  yandex: process.env.YANDEX_VERIFICATION || undefined,
+  other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+};
+
+// Site-wide defaults only. Each page sets its own title, description, canonical and Open Graph via pageMeta()
+// (a canonical here would be inherited by every page and point them all at the home page).
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bipolar-bear.com'),
-  title: { default: 'Bipolar Bear Enterprises LLC - Nationwide Freight Solutions', template: '%s · Bipolar Bear Enterprises' },
-  description:
-    'Leading Trucking Services across the all US. Dispatch, HR & driver support, accounting & factoring, fuel and insurance for owner-operators. MC# 1257747 • US DOT# 3650011.',
-  openGraph: { type: 'website', siteName: 'Bipolar Bear Enterprises LLC' },
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${BRAND}` },
+  description: HOME_DESCRIPTION,
+  openGraph: { type: 'website', siteName: COMPANY.legalName, locale: 'en_US', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
+  applicationName: SITE_NAME,
+  authors: [{ name: COMPANY.legalName, url: SITE_URL }],
+  creator: COMPANY.legalName,
+  publisher: COMPANY.legalName,
+  category: 'transportation',
+  // index/follow is the default; spelling it out here would leak "index" into the 404 page next to Next's "noindex"
+  robots: { googleBot: { 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+  verification,
   appleWebApp: { capable: true, title: 'Bipolar Bear', statusBarStyle: 'black-translucent' },
   formatDetection: { telephone: false },
 };
@@ -51,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <IceScrollbar />
+        <JsonLd data={siteJsonLd()} />
       </body>
     </html>
   );

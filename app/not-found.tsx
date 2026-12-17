@@ -1,4 +1,8 @@
+import type { Metadata } from 'next';
 import { Btn, Kicker } from '@/components/ui';
+
+// Next.js adds <meta name="robots" content="noindex"> to 404 responses itself.
+export const metadata: Metadata = { title: 'Page Not Found' };
 
 export default function NotFound() {
   return (

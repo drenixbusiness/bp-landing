@@ -6,13 +6,16 @@ import LeadForm from '@/components/LeadForm';
 import OfficeMap from '@/components/OfficeMap';
 import CopyButton from '@/components/CopyButton';
 import { Btn, FacebookIcon, InstagramIcon, Kicker } from '@/components/ui';
+import JsonLd from '@/components/JsonLd';
 import { ABOUT, ADVANTAGES, COMPANY, PARTNERS, WHY } from '@/lib/content';
+import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'About Us',
+export const metadata: Metadata = pageMeta({
+  title: 'About Us – Hattiesburg, MS Trucking Company',
   description:
-    'About Bipolar Bear Enterprises LLC — a trucking and transportation company based in Hattiesburg, Mississippi, with 300+ partnered brokers and 24/7 service. MC# 1257747 • US DOT# 3650011.',
-};
+    'Bipolar Bear Enterprises LLC is a licensed trucking company in Hattiesburg, Mississippi: 300+ partnered brokers, 80+ drivers, 24/7 service. MC# 1257747, US DOT# 3650011.',
+  path: '/about',
+});
 
 const WHY_ICONS = [Handshake, Users, PackageCheck, GraduationCap, CalendarClock];
 const ADV_ICONS = [Award, Target, TrendingUp];
@@ -31,6 +34,7 @@ export default function AboutPage() {
   return (
     <>
       <SceneConfig />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'About Us', path: '/about' }])} />
 
       <section className="page-hero about-hero" aria-labelledby="about-h1">
         <div className="container">

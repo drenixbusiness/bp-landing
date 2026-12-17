@@ -1,4 +1,4 @@
-// Copy taken verbatim from bipolar-bear.com.
+// Copy taken from bipolar-bear.com (typos fixed).
 
 export const COMPANY = {
   name: 'BIPOLARBEAR ENTERPRISES LLC',
@@ -30,12 +30,12 @@ export const NAV = [
 
 export const HERO = {
   title: 'Setting New Partners in Trucking',
-  text: 'Leading Trucking Services across the all US. Bipolar Bear Enterprises provides top-tier trucking services to meet all your transportation needs. Whether you`re hauling across the town or across the country, our experienced and reliable team will provide 24/7 service to fulfill all your needs and costs.',
+  text: 'Leading trucking services across the US. Bipolar Bear Enterprises provides top-tier trucking services to meet all your transportation needs. Whether you’re hauling across town or across the country, our experienced and reliable team will provide 24/7 service to fulfill all your needs and costs.',
 };
 
 export const WHY = {
   intro:
-    'With over 300 broker partnerships across the U.S., 80+ experienced drivers and owner-operators, and 20,000 deliveries completed in 2023 alone, Bipolar Bear Enterprises Inc. stands as a trusted leader in logistics. Our dedicated team of professionals ensures efficient, reliable, and on-time services to meet all your freight needs.',
+    'With over 300 broker partnerships across the U.S., 80+ experienced drivers and owner-operators, and 20,000 deliveries completed in 2023 alone, Bipolar Bear Enterprises LLC stands as a trusted leader in logistics. Our dedicated team of professionals ensures efficient, reliable, and on-time services to meet all your freight needs.',
   cards: [
     { num: '300+', title: 'partnered brokers in all states', text: 'We work with over 300 brokers across the U.S., ensuring efficient and reliable freight solutions nationwide.' },
     { num: '80+', title: 'drivers and owner operators', text: 'Our team includes more than 80 experienced drivers and owner-operators, guaranteeing timely and professional deliveries.' },

@@ -5,7 +5,11 @@ import SceneConfig from '@/components/SceneConfig';
 import Faq from '@/components/Faq';
 import LeadForm from '@/components/LeadForm';
 import { Btn, Kicker } from '@/components/ui';
+import JsonLd from '@/components/JsonLd';
 import { ABOUT, ADVANTAGES, COMPANY, FAQ, HERO, PARTNER_CTA, PARTNERS, SERVICES, WHY } from '@/lib/content';
+import { HOME_DESCRIPTION, HOME_TITLE, faqJsonLd, pageMeta } from '@/lib/site';
+
+export const metadata = pageMeta({ title: HOME_TITLE, absoluteTitle: true, description: HOME_DESCRIPTION, path: '/' });
 
 const WHY_ICONS = [Handshake, Users, PackageCheck, GraduationCap, CalendarClock];
 const ADV_ICONS = [Award, Target, TrendingUp];
@@ -18,6 +22,7 @@ export default function Home() {
   return (
     <>
       <SceneConfig />
+      <JsonLd data={faqJsonLd(FAQ)} />
 
       <section className="hero hero-home" aria-labelledby="hero-title">
         <div className="container hero-home-inner">
@@ -122,7 +127,7 @@ export default function Home() {
             <div>
               <Kicker>02 — Services</Kicker>
               <h2 id="svc-title" className="h2 on-scene" data-reveal>
-                Services we offer
+                Services for owner-operators
               </h2>
             </div>
             <Btn href="/service" variant="ghost" arrow>
